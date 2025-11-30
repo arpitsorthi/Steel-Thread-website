@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Steel Thread</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-gem"></i>
+                    <h1>Steel Thread</h1>
+                </a>
+                
+                <div class="search-bar">
+                    <input type="text" id="globalSearch" placeholder="Search products...">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="cart.html" class="active">Cart</a>
+                    <a href="auth.html">Login</a>
+                    <div class="user-section">
+                        <span id="userGreeting">Hello, Guest</span>
+                        <a href="cart.html" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+
+            <div class="page-header">
+                <h1><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+                <p>Review your items and proceed to checkout</p>
+            </div>
+
+            <!-- Cart Content -->
+            <div class="cart-content">
+                <!-- Empty Cart -->
+                <div id="emptyCart" class="empty-state" style="display: none;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some premium accessories to get started</p>
+                    <a href="products.html" class="btn btn-large">Start Shopping</a>
+                </div>
+
+                <!-- Cart with Items -->
+                <div id="cartWithItems" style="display: none;">
+                    <div class="cart-layout">
+                        <!-- Cart Items -->
+                        <div class="cart-items-section">
+                            <h3>Cart Items (<span id="itemsCount">0</span>)</h3>
+                            <div id="cartItemsContainer" class="cart-items">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="order-summary-section">
+                            <div class="order-summary">
+                                <h3>Order Summary</h3>
+                                
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">₹0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping:</span>
+                                    <span id="shipping">₹0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tax (8%):</span>
+                                    <span id="tax">₹0</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span><strong>Total:</strong></span>
+                                    <span><strong id="totalAmount">₹0</strong></span>
+                                </div>
+
+                                <div class="checkout-actions">
+                                    <button class="btn btn-large" onclick="proceedToCheckout()" style="width: 100%;">
+                                        <i class="fas fa-lock"></i> Proceed to Checkout
+                                    </button>
+                                    <a href="products.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+                                        <i class="fas fa-shopping-bag"></i> Continue Shopping
+                                    </a>
+                                </div>
+
+                                <div class="security-notice">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Secure checkout • SSL encrypted</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Steel Thread. Premium Accessories Collection.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function proceedToCheckout() {
+            if (!authManager.isAuthenticated()) {
+                showAlert('Please login to proceed with checkout', 'error');
+                setTimeout(() => {
+                    window.location.href = 'auth.html';
+                }, 1500);
+                return;
+            }
+            showAlert('Checkout functionality would be implemented here', 'info');
+        }
+    </script>
+
+    <style>
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .cart-items-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .order-summary-section {
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .checkout-actions {
+            margin: 25px 0 15px 0;
+        }
+
+        .security-notice {
+            text-align: center;
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary-section {
+                position: static;
+            }
+        }
+    </style>
+</body>
+</html>

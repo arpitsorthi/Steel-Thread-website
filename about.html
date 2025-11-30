@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Steel Thread</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-gem"></i>
+                    <h1>Steel Thread</h1>
+                </a>
+                
+                <div class="search-bar">
+                    <input type="text" id="globalSearch" placeholder="Search products...">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                   <div class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="auth.html">Login</a>
+                    <div class="user-section">
+                        <span id="userGreeting">Hello, Guest</span>
+                        <a href="cart.html" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- About Section -->
+        <section class="about-section">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-info-circle"></i> About Steel Thread</h1>
+                    <p>Premium Accessories for the Modern Individual</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-hero">
+                        <div class="about-text">
+                            <h2>Our Story</h2>
+                            <p>Founded in 2024, Steel Thread began as a college project with a simple mission: to provide premium accessories that combine style, functionality, and durability. Our name reflects our commitment to creating products with the strength of steel and the elegance of fine thread.</p>
+                            <p>What started as a small project has grown into a trusted destination for quality accessories that stand the test of time.</p>
+                        </div>
+                        <div class="about-image">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" alt="Our Store" 
+                                 onerror="this.src='https://via.placeholder.com/600x400?text=Steel+Thread'">
+                        </div>
+                    </div>
+
+                    <!-- Mission & Vision -->
+                    <div class="mission-vision">
+                        <div class="mission-card">
+                            <i class="fas fa-bullseye"></i>
+                            <h3>Our Mission</h3>
+                            <p>To provide high-quality, durable accessories that enhance personal style while offering exceptional value and customer service.</p>
+                        </div>
+                        <div class="vision-card">
+                            <i class="fas fa-eye"></i>
+                            <h3>Our Vision</h3>
+                            <p>To become the leading destination for premium accessories, known for quality craftsmanship and sustainable practices.</p>
+                        </div>
+                    </div>
+
+                    <!-- Why Choose Us -->
+                    <div class="features-section">
+                        <h2>Why Choose Steel Thread?</h2>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <i class="fas fa-award"></i>
+                                <h4>Premium Quality</h4>
+                                <p>Every product is crafted with attention to detail and quality materials</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-shipping-fast"></i>
+                                <h4>Fast Shipping</h4>
+                                <p>Quick and reliable delivery across India</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>Secure Shopping</h4>
+                                <p>Your data and payments are always protected</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-headset"></i>
+                                <h4>24/7 Support</h4>
+                                <p>Dedicated customer service team</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Section -->
+                    <div class="team-section">
+                        <h2>Meet Our Team</h2>
+                        <p>The passionate individuals behind Steel Thread</p>
+                        <div class="team-grid">
+                            <div class="team-member">
+                                <img src="" alt="">
+                                <h4>Karan Kulal</h4>
+                                <p class="role">Founder & CEO</p>
+                                <p>Visionary leader with 1+ years in fashion retail</p>
+                            </div>
+                            <div class="team-member">
+                                <img src="" alt="">
+                                <h4>Arpit Sorthi</h4>
+                                <p class="role">Head of Design</p>
+                                <p>Creative director with expertise in accessory design</p>
+                            </div>
+                            
+                            <!--div class="team-member">
+                                <img src="" alt="">
+                                <h4>Pankaj G</h4>
+                                <p class="role">Operations Manager</p>
+                                <p>Ensures smooth operations and customer satisfaction</p>
+                            </div>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-header">
+                    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+                    <p>Get in touch with our team</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>Visit Our Store</h4>
+                            <p>01 Faist Colony<br>Moti daman, Daman & Diu 396220</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-phone"></i>
+                            <h4>Call Us</h4>
+                            <p>+91 98765 43210<br>Mon-Sat: 9AM-6PM</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-envelope"></i>
+                            <h4>Email Us</h4>
+                            <p>info@steelthread.com<br>support@steelthread.com</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-clock"></i>
+                            <h4>Business Hours</h4>
+                            <p>Monday - Saturday: 9AM-8PM<br>Sunday: 10AM-6PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <div class="form-container">
+                            <h3>Send us a Message</h3>
+                            <form id="contactForm" onsubmit="handleContactForm(event)">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" id="contactName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" id="contactEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="contactPhone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Subject</label>
+                                    <select id="contactSubject" class="form-control">
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="product">Product Question</option>
+                                        <option value="order">Order Support</option>
+                                        <option value="wholesale">Wholesale Inquiry</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Message *</label>
+                                    <textarea id="contactMessage" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn" style="width: 100%;">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 Steel Thread. Premium Accessories Collection.</p>
+                    <p>E-commerce Website</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About</a>
+                    <a href="auth.html">Login</a>
+                    <a href="admin.html">Admin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            checkAuthStatus();
+        });
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Simulate form submission
+            alert('Thank you for your message! We will get back to you soon.');
+            document.getElementById('contactForm').reset();
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('globalSearch').value.trim();
+            if (searchTerm) {
+                window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+        }
+    </script>
+
+    <style>
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-text h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .mission-card, .vision-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid #3498db;
+        }
+
+        .mission-card i, .vision-card i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .mission-card h3, .vision-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .features-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .features-section h2 {
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .team-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .team-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .team-section > p {
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #3498db;
+        }
+
+        .team-member h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .team-member .role {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            margin-top: 60px;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .contact-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .contact-card p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        .contact-form-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .contact-form-container .form-container {
+            margin: 0;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .contact-form-container h3 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

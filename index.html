@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel Thread - Premium Accessories</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-gem"></i>
+                    <h1>Steel Thread</h1>
+                </a>
+                <div class="search-bar">
+                    <input type="text" id="globalSearch" placeholder="Search products...">
+                    <button onclick="searchProducts(event)"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="auth.html">Login</a>
+                    <div class="user-section">
+                        <span id="userGreeting">Hello, Guest</span>
+                        <a href="cart.html" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Premium Accessories Collection</h2>
+                <p>Discover elegant watches, wallets, sunglasses and bags with exclusive discounts</p>
+                <button class="btn btn-large" onclick="window.location.href='products.html'">
+                    <i class="fas fa-shopping-bag"></i> Shop Now
+                </button>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="featured-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Featured Products</h2>
+                    <p>Handpicked premium items just for you</p>
+                </div>
+                <div id="productsContainer" class="products-grid">
+                    <div class="loading-state">
+                        <div class="loading"></div>
+                        <p>Loading featured products...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="categories-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-th-large"></i> Shop by Category</h2>
+                    <p>Explore our wide range of premium accessories</p>
+                </div>
+                <div class="categories">
+                    <div class="category-card" onclick="window.location.href='products.html?category=Watches'">
+                        <i class="fas fa-clock"></i>
+                        <h3>Watches</h3>
+                        <p>Elegant timepieces for every occasion</p>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=Wallets'">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Wallets</h3>
+                        <p>Premium leather wallets & card holders</p>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=Sunglasses'">
+                        <i class="fas fa-sun"></i>
+                        <h3>Sunglasses</h3>
+                        <p>Stylish eyewear with UV protection</p>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=Bags'">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Bags</h3>
+                        <p>Luxury bags & professional briefcases</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 Steel Thread. Premium Accessories Collection.</p>
+                    <p>E-commerce Website</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="auth.html">Login</a>
+                    <a href="admin.html">Admin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

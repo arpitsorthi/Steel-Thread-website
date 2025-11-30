@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Register - Steel Thread</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-gem"></i>
+                    <h1>Steel Thread</h1>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="auth.html" class="active">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="auth-container">
+                <!-- Alert Container -->
+                <div id="alertContainer"></div>
+
+                <!-- Login Form -->
+                <div class="form-container">
+                    <h2><i class="fas fa-lock"></i> Welcome Back</h2>
+                    <p>Sign in to your account to continue shopping</p>
+                    
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="loginEmail" class="form-control" required 
+                                   placeholder="Enter your email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" class="form-control" required 
+                                   placeholder="Enter your password">
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </form>
+
+                    <div class="auth-links">
+                        <p>New customer? <a href="#" onclick="showRegister()">Create an account</a></p>
+                        <p><a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Register Form (Hidden by default) -->
+                <div class="form-container" id="registerForm" style="display: none; margin-top: 20px;">
+                    <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+                    <p>Join Steel Thread for exclusive deals and faster checkout</p>
+                    
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="registerName" class="form-control" required 
+                                   placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="registerEmail" class="form-control" required 
+                                   placeholder="Enter your email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="registerPassword" class="form-control" required 
+                                   placeholder="Create a password (min. 6 characters)"
+                                   minlength="6">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="registerConfirmPassword" class="form-control" required 
+                                   placeholder="Confirm your password">
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;" id="registerBtn">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+
+                    <div class="auth-links">
+                        <p>Already have an account? <a href="#" onclick="showLogin()">Sign in here</a></p>
+                        <p><a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Steel Thread. College Project.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showRegister() {
+            document.querySelector('.form-container').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.querySelector('.form-container').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (!email || !password) {
+                showAlert('Please fill in all fields', 'error');
+                return;
+            }
+
+            loginBtn.innerHTML = '<div class="loading"></div> Signing in...';
+            loginBtn.disabled = true;
+
+            const result = await authManager.login(email, password);
+            
+            if (result.success) {
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }
+
+            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+            loginBtn.disabled = false;
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const registerBtn = document.getElementById('registerBtn');
+            
+            if (!name || !email || !password || !confirmPassword) {
+                showAlert('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters long', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match', 'error');
+                return;
+            }
+
+            registerBtn.innerHTML = '<div class="loading"></div> Creating account...';
+            registerBtn.disabled = true;
+
+            const result = await authManager.register(name, email, password);
+            
+            if (result.success) {
+                showAlert('Account created successfully!', 'success');
+                setTimeout(() => {
+                    showLogin();
+                    document.getElementById('loginEmail').value = email;
+                }, 2000);
+            }
+
+            registerBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+            registerBtn.disabled = false;
+        }
+    </script>
+
+    <style>
+        .auth-container {
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        .demo-credentials {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .demo-credentials h4 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .demo-credentials p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .auth-links {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+            text-align: center;
+        }
+
+        .auth-links a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</body>
+</html>
